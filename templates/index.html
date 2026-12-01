@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CPU Scheduler Visualizer</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>CPU Scheduling Simulator</h1>
+            <p class="subtitle">Configure processes, choose a scheduling algorithm, and inspect execution metrics.</p>
+        </header>
+
+        <!-- Interactive Configuration Window -->
+        <section class="card config-window">
+            <div class="config-header">
+                <div class="field-group">
+                    <label for="algorithm">Scheduling Algorithm</label>
+                    <select id="algorithm" onchange="handleAlgorithmChange()">
+                        <option value="FCFS">First-Come, First-Served (FCFS)</option>
+                        <option value="SJF">Shortest Job First — Non-Preemptive (SJF)</option>
+                        <option value="SRTF">Shortest Remaining Time First — Preemptive (SRTF)</option>
+                        <option value="PRIORITY_NP">Priority — Non-Preemptive</option>
+                        <option value="PRIORITY_P">Priority — Preemptive</option>
+                        <option value="RR">Round Robin (RR)</option>
+                    </select>
+                </div>
+
+                <!-- Shown only when Round Robin is selected -->
+                <div class="field-group hidden" id="quantum-group">
+                    <label for="quantum">Time Quantum (q)</label>
+                    <input type="number" id="quantum" value="2" min="1">
+                </div>
+
+                <div class="action-buttons">
+                    <button type="button" class="btn-secondary" onclick="loadPreset()">Reset Sample</button>
+                    <button type="button" class="btn-secondary" onclick="addProcessRow()">+ Add Process</button>
+                    <button type="button" class="btn-primary" onclick="runSimulation()">Run Simulation</button>
+                </div>
+            </div>
+
+            <p id="priority-note" class="hint hidden">
+                Note: Lower priority number = higher priority (e.g., <strong>1</strong> runs before <strong>3</strong>).
+            </p>
+
+            <!-- Process Input Table -->
+            <div class="table-wrapper">
+                <table id="input-table">
+                    <thead>
+                        <tr>
+                            <th>Process ID</th>
+                            <th>Arrival Time (AT)</th>
+                            <th>Burst Time (BT)</th>
+                            <th class="priority-col hidden">Priority</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="process-tbody"></tbody>
+                </table>
+            </div>
+            <div id="error-banner" class="error-banner hidden"></div>
+        </section>
+
+        <!-- Simulation Output -->
+        <section class="card" id="results-section">
+            <div class="summary-bar" id="summary-bar">
+                <div><span>Avg Turnaround Time:</span> <strong id="avg-tat">—</strong></div>
+                <div><span>Avg Waiting Time:</span> <strong id="avg-wt">—</strong></div>
+            </div>
+
+            <h3>Gantt Chart</h3>
+            <div id="gantt-chart" class="gantt-container">
+                <span class="placeholder">Click "Run Simulation" to generate the Gantt chart.</span>
+            </div>
+
+            <h3>Process Metrics</h3>
+            <div class="table-wrapper">
+                <table id="metrics-table">
+                    <thead>
+                        <tr>
+                            <th>PID</th>
+                            <th>AT</th>
+                            <th>BT</th>
+                            <th class="priority-col hidden">Priority</th>
+                            <th>Completion (CT)</th>
+                            <th>Turnaround (TAT)</th>
+                            <th>Waiting (WT)</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
